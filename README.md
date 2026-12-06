@@ -6,7 +6,7 @@ TGNative talks to Telegram directly over MTProto. It is not a web wrapper and do
 
 ![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20iPadOS-blue)
 ![Min iOS](https://img.shields.io/badge/iOS-16.0%2B-brightgreen)
-![Version](https://img.shields.io/badge/version-2.0.17-orange)
+![Version](https://img.shields.io/badge/version-2.0.17.1-orange)
 ![Distribution](https://img.shields.io/badge/distribution-IPA%20only-lightgrey)
 
 > **Disclaimer.** TGNative is an independent project. It is not affiliated with, endorsed by, or sponsored by Telegram FZ-LLC. "Telegram" is a trademark of its respective owner. Use the app at your own risk.
@@ -39,7 +39,7 @@ TGNative talks to Telegram directly over MTProto. It is not a web wrapper and do
 | | |
 |---|---|
 | **App name** | TGNative (internal target name `TGClient`) |
-| **Current version** | 2.0.17 |
+| **Current version** | 2.0.17.1 |
 | **Bundle identifier** | `dev.ratko.tgclient` |
 | **Devices** | iPhone and iPad |
 | **Minimum iOS** | 16.0 |
@@ -86,7 +86,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the full list of changes.
 
 ### Customization and tools
 - Appearance settings: accent color, bubble shape, fonts, spacing, gradients, custom chat background
-- Interface language selection and installable language packs
+- Interface language selection and installable language packs (the bundled pack has 16 languages)
 - Data and storage settings
 - Built-in log panel for diagnostics
 - In-app IPA export
@@ -101,6 +101,7 @@ TGNative can be extended without rebuilding the app.
 - **Plugins** are `.js` files that run in a JavaScriptCore sandbox (no file access). They can hook outgoing and incoming messages, add commands, menu items, screens and tabs, change the appearance, and send messages.
 - **Network access is off by default.** A plugin can use the network only if it declares `// @permissions network` **and** you turn on its switch in Settings → Plugins. Requests are rate-limited.
 - **Limits:** message sending and deletion are rate-limited, at most 20 timers per plugin, and a plugin that hangs for more than 1.5 seconds on a hook is disabled automatically.
+- **Keyboard layouts:** a plugin can add on-screen keyboard layouts with `keyboard.addLayout`. The bundled **Keyboard Languages** plugin (`KeyboardLanguages.js`) adds Ukrainian, Belarusian, Kazakh, German, French, Spanish, Italian, Polish, Turkish, Arabic, Hebrew and Greek. Tap the language key to cycle.
 - **Packs (`.nativepack`)** bundle several plugins (`plugins/`) and language packs (`languages/`). Installing a pack groups its plugins in the list with a master switch.
 - **Language packs (`.nativelang`)** are JSON files. Missing phrases fall back to the base language (English by default).
 
@@ -120,10 +121,10 @@ Get the latest build from the **[Releases](../../releases)** page.
 Each release contains a single file:
 
 ```
-TGClient_2_0_17.ipa
+TGClient_2_0_17_1.ipa
 ```
 
-**SHA-256 (v2.0.17):**
+**SHA-256 (v2.0.17.1):**
 
 ```
 <PASTE SHA-256 HERE>
@@ -133,10 +134,10 @@ Verify your download before installing:
 
 ```bash
 # macOS / Linux
-shasum -a 256 TGClient_2_0_17.ipa
+shasum -a 256 TGClient_2_0_17_1.ipa
 
 # Windows (PowerShell)
-Get-FileHash .\TGClient_2_0_17.ipa -Algorithm SHA256
+Get-FileHash .\TGClient_2_0_17_1.ipa -Algorithm SHA256
 ```
 
 If the hash does not match, do not install the file.
@@ -148,7 +149,7 @@ The IPA is **not signed** for the App Store, so it cannot be installed by simply
 ### Option 1: AltStore
 
 1. Install [AltStore](https://altstore.io) on your iPhone following its official guide.
-2. Download `TGClient_2_0_17.ipa` to your device.
+2. Download `TGClient_2_0_17_1.ipa` to your device.
 3. Open the file in AltStore (Share → AltStore, or My Apps → **+**).
 4. Wait for signing and installation to finish.
 
@@ -285,7 +286,7 @@ Third-party clients are generally allowed by Telegram when they follow the API t
 
 Open an [Issue](../../issues) and include:
 
-- TGNative version (for example 2.0.17)
+- TGNative version (for example 2.0.17.1)
 - Device model and iOS version
 - How you installed the app (AltStore, SideStore, Sideloadly, other)
 - Steps to reproduce the problem
